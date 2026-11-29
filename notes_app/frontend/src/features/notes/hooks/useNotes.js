@@ -1,5 +1,5 @@
 import {useSelector,useDispatch} from "react-redux";
-import {getSingleNotes,getAllNotes,deleteNotes} from "../notes/thunk/notes.thunk.js"
+import {getSingleNotes,getAllNotes,deleteNotes} from "../thunk/notes.thunk.js"
 
 export const useNote = ()=> {
     const dispatch = useDispatch();
