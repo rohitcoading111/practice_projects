@@ -1,5 +1,5 @@
 import {useSelector,useDispatch} from "react-redux";
-import {getSingleNotes,getAllNotes,deleteNotes} from "../thunk/notes.thunk.js"
+import {getSingleNotes,getAllNotes,deleteNotes,updateNotes,createNotes} from "../thunk/notes.thunk.js"
 
 export const useNote = ()=> {
     const dispatch = useDispatch();
@@ -13,6 +13,12 @@ export const useNote = ()=> {
     const getSingleNote = async (id) => {
         await dispatch(getSingleNotes({id}));
     }
+    const updateNote = async (id,data) => {
+        await dispatch(updateNotes({id,data} ));
+    }
+    const createNote = async (data) => {
+      await dispatch(createNotes({ data }));
+    };
 
     return {
     notes,
@@ -21,6 +27,8 @@ export const useNote = ()=> {
     errors,
     fetchNotes,
     deleteNote,
-    getSingleNote
+    getSingleNote,
+    updateNote,
+    createNote
 }
 }
