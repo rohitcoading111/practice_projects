@@ -5,11 +5,15 @@ import express from "express"
 
 const router = express.Router();
 
-router.post("/createNote",notes,createNotesController);
-router.get("/getAllNotes",getNotesController);
-router.get("/getSingleNote",getSingleNoteController);
-router.post("/updateNote",updateNotesController);
-router.post("/delete",deleteNoteController);
+router.post("/createNote", notes, createNotesController);
+
+router.get("/getAllNotes", getNotesController);
+
+router.get("/getSingleNote/:id", getSingleNoteController);
+
+router.patch("/updateNote/:id", updateNotesController);
+
+router.delete("/delete/:id", deleteNoteController);
 
 
 export default router;
