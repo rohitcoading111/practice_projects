@@ -13,18 +13,13 @@ const CreateNotePage = () => {
   const handleSubmit = async (e) => {
   e.preventDefault();
 
-  console.log("Submit triggered");
 
   const data = {
     title,
     description,
   };
-
-  console.log("Sending data:", data);
-
   const result = await createNote(data);
 
-  console.log("Thunk result:", result);
 };
 
   return (
