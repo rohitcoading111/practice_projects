@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import {createNote,updateNote,deleteNote,getSingleNote,getAllNote} from "../services/notes.services.js"
 
-
+// create note
 export const  createNotes =  createAsyncThunk(
     "notes/createNote",
     async ({data},{rejectWithValue})=>{
@@ -17,7 +17,7 @@ export const  createNotes =  createAsyncThunk(
         }
     }
 );
-
+// update note
 export const updateNotes = createAsyncThunk(
     "/update/updateNote",
     async({data,id},{rejectWithValue})=>{
@@ -33,7 +33,7 @@ export const updateNotes = createAsyncThunk(
         }
     }
 )
-
+// delete note
 export const deleteNotes = createAsyncThunk(
     "/delete/deleteNote",
     async({id},{rejectWithValue})=>{
@@ -49,8 +49,7 @@ export const deleteNotes = createAsyncThunk(
         }
     }
 )
-
-
+// get single note
 export const getSingleNotes = createAsyncThunk(
     "/get/getSingleNotes",
     async({id},{rejectWithValue})=>{
@@ -66,8 +65,7 @@ export const getSingleNotes = createAsyncThunk(
         }
     }
 )
-
-
+// get all notes
 export const getAllNotes = createAsyncThunk(
     "/get/getAllNotes",
     async({rejectWithValue})=>{
