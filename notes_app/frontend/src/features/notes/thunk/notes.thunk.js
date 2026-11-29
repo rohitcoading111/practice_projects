@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import {createNote,updateNote} from "../services/notes.services.js"
+import {createNote,updateNote,deleteNote,getSingleNote,getAllNote} from "../services/notes.services.js"
 
 
 export const  createNotes =  createAsyncThunk(
@@ -20,9 +20,9 @@ export const  createNotes =  createAsyncThunk(
 
 export const updateNotes = createAsyncThunk(
     "/update/updateNote",
-    async({data},{rejectWithValue})=>{
+    async({data,id},{rejectWithValue})=>{
         try {
-            const res = await updateNote(data);
+            const res = await updateNote(data,id);
             return res.data;
         } catch (error) {
              return rejectWithValue(
@@ -34,3 +34,52 @@ export const updateNotes = createAsyncThunk(
     }
 )
 
+export const deleteNotes = createAsyncThunk(
+    "/delete/deleteNote",
+    async({id},{rejectWithValue})=>{
+        try {
+            const res = await deleteNote(id);
+            return res.data;
+        } catch (error) {
+             return rejectWithValue(
+                error.response?.data?.message ||
+                error.message ||
+                "Failed to delete note"
+            );
+        }
+    }
+)
+
+
+export const getSingleNotes = createAsyncThunk(
+    "/get/getSingleNotes",
+    async({id},{rejectWithValue})=>{
+        try {
+            const res = await getSingleNote(id);
+            return res.data;
+        } catch (error) {
+             return rejectWithValue(
+                error.response?.data?.message ||
+                error.message ||
+                "Failed to get this note"
+            );
+        }
+    }
+)
+
+
+export const getAllNotes = createAsyncThunk(
+    "/get/getAllNotes",
+    async({rejectWithValue})=>{
+        try {
+            const res = await getAllNote();
+            return res.data;
+        } catch (error) {
+             return rejectWithValue(
+                error.response?.data?.message ||
+                error.message ||
+                "Failed to get this note"
+            );
+        }
+    }
+)
