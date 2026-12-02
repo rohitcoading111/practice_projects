@@ -91,3 +91,22 @@ user = {
 // }
 // let users : Admin
 // users.name = "rohit";
+
+
+
+// let data:unknown = JSON.parse('{"status":"ok"}');
+
+// if(typeof data === "string" && data != null){
+    
+// }
+
+interface User {
+    name : string,
+    role:"admin" | "manager"
+}
+
+const users = {
+    name:"rohit",
+    role:"admin"
+} satisfies User
+
