@@ -78,3 +78,16 @@ user = {
 // }
 
 // let users : Admin
+
+// type User = {
+//     readonly _id : string,
+//     name:string
+// }
+
+// type Admin = User & {
+//     role:"admin",
+//     permission : string[],
+//     name:number
+// }
+// let users : Admin
+// users.name = "rohit";
