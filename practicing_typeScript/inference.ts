@@ -57,3 +57,15 @@ let users:U = {
     email:"rohiy@gmail.comn",
     age:30,
 }
+
+interface User {
+    readonly _id: string,
+    name:string,
+    email:string
+}
+
+interface User {
+    age:number
+}
+
+let userss : User 
