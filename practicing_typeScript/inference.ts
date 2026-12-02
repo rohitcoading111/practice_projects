@@ -46,26 +46,35 @@ user = {
 
 // type aliases
 
-type U = {
-    name:string,
-    email:string,
-    age:number,
-}
+// type U = {
+//     name:string,
+//     email:string,
+//     age:number,
+// }
 
-let users:U = {
-    name:"rohit",
-    email:"rohiy@gmail.comn",
-    age:30,
-}
+// let users:U = {
+//     name:"rohit",
+//     email:"rohiy@gmail.comn",
+//     age:30,
+// }
 
-interface User {
-    readonly _id: string,
-    name:string,
-    email:string
-}
 
-interface User {
-    age:number
-}
+// interface User {
+//     age:number
+// }
 
-let userss : User 
+// let userss : User 
+
+// extending interface most of the time objects 
+// interface User {
+//     readonly _id: string,
+//     name:string,
+//     email:string
+// }
+
+// interface Admin extends User {
+//     role:"admin",
+//     permission: string[],
+// }
+
+// let users : Admin
