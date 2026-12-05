@@ -17,7 +17,7 @@ const useAiChat = () => {
     (state) => state.ai
      );
 
-    const sendMessage = async (prompt) => {
+    const sendMessage = async (prompt) => { 
         dispatch(setLoading(true));
         dispatch(setError(null));
         try{
