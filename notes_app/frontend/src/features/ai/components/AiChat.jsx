@@ -90,10 +90,10 @@ const ChatWindow = () => {
 
         <div className="mx-auto max-w-3xl">
 
-          <ChatInput
-            // TODO: Yahan sendMessage pass karna hai
-            loading={loading}
-          />
+         <ChatInput
+  onSend={sendMessage}
+  loading={loading}
+/>
 
           <p className="mt-3 text-center text-xs text-gray-600">
             AI can make mistakes. Verify important information.
