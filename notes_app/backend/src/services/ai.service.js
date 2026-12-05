@@ -10,7 +10,9 @@ import {
 const aiResponse = async (prompt) => {
   const { question, conversationId } = prompt;
 
-  const conversation = await Conversation.findById(conversationId);
+  const conversation = conversationId
+    ? await Conversation.findById(conversationId)
+    : await Conversation.create({ messages: [] });
 
   if (!conversation) {
     throw new Error("Conversation not found");
@@ -34,7 +36,7 @@ const aiResponse = async (prompt) => {
 
   const stream = await groq.stream(messages);
 
-  return stream;
+  return { conversation, stream };
 };
 
 export default aiResponse;

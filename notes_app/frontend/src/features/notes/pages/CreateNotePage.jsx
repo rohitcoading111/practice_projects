@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useNote } from "../hooks/useNotes.js";
 
@@ -18,7 +18,7 @@ const CreateNotePage = () => {
     title,
     description,
   };
-  const result = await createNote(data);
+  await createNote(data);
 
 };
 

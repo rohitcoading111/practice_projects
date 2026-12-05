@@ -1,6 +1,6 @@
-import ChatMessage from "./ChatMessage";
-import ChatInput from "./ChatInput";
-import useAiChat from "../hooks/useAiChat";
+import ChatMessage from "./ChatMessages.jsx";
+import ChatInput from "./ChatInput.jsx";
+import useAiChat from "../hooks/useAIChat.js";
 
 const ChatWindow = () => {
   const {

@@ -14,12 +14,20 @@ const getAIResponse = async (req, res) => {
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("Cache-Control", "no-cache");
 
-    const response = await aiResponse(prompt);
+    const { conversation, stream } = await aiResponse(prompt);
+    res.setHeader("X-Conversation-Id", conversation.id);
+    let answer = "";
 
-    for await (const chunk of response) {
+    for await (const chunk of stream) {
+      answer += chunk.content;
       res.write(chunk.content);
     }
 
+    conversation.messages.push(
+      { role: "human", content: prompt.question },
+      { role: "ai", content: answer }
+    );
+    await conversation.save();
     res.end();
 
   } catch (error) {

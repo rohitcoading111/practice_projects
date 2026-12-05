@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useNote } from "../hooks/useNotes.js";
 import NotesList from "../components/NotesList.jsx";
@@ -28,12 +28,21 @@ const NotesPage = () => {
             </p>
           </div>
 
-          <button
-            onClick={() => navigate("/notes/create")}
-            className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-indigo-500"
-          >
-            + Create Note
-          </button>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <button
+              onClick={() => navigate("/ai-chat")}
+              className="rounded-xl border border-white/10 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/5"
+            >
+              AI Chat
+            </button>
+
+            <button
+              onClick={() => navigate("/notes/create")}
+              className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-indigo-500"
+            >
+              + Create Note
+            </button>
+          </div>
         </header>
 
         {/* Loading */}

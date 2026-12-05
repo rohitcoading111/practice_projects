@@ -4,7 +4,7 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import NotesPage from "../features/notes/pages/NotesPage.jsx";
 import NotePage from "../features/notes/pages/NotePage.jsx";
 import CreateNotePage from "../features/notes/pages/CreateNotePage.jsx";
-
+import AIChatPage from "../features/ai/pages/AIChatPage.jsx";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -21,6 +21,10 @@ const router = createBrowserRouter([
   {
     path: "/notes/create",
     element: <CreateNotePage />,
+  },
+  {
+    path: "/ai-chat",
+    element: <AIChatPage />,
   },
 ]);
 

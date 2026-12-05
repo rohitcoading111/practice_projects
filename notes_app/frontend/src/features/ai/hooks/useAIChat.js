@@ -5,7 +5,10 @@ import {
   addAIChunk,
   setLoading,
   setError,
-  clearMessages,} 
+  setConversationId,
+  clearMessages,
+  resetConversationId
+} 
   from "../slice/ai.slice.js";
 
 import {getAiResponse} from "../services/ai.api.js";
@@ -13,7 +16,7 @@ import {getAiResponse} from "../services/ai.api.js";
 
 const useAiChat = () => {
     const dispatch = useDispatch();
-    const { messages, loading, error } = useSelector(
+    const { messages, isLoading: loading, error, conversationId } = useSelector(
     (state) => state.ai
      );
 
@@ -33,8 +36,16 @@ const useAiChat = () => {
                     content :"",
                 })
             )
-            const res = await getAiResponse(prompt);
-            const reader = res.body.getReader();
+            const {
+  response,
+  conversationId: newConversationId
+} = await getAiResponse(prompt, conversationId);
+
+// Backend se aayi ID Redux mein save karo
+dispatch(setConversationId(newConversationId));
+
+// Response stream read karo
+const reader = response.body.getReader();
             const decoder = new TextDecoder("utf-8");
 
             while(true){
@@ -57,6 +68,7 @@ const useAiChat = () => {
 
     const clearChat  = () => {
         dispatch(clearMessages());
+        dispatch(resetConversationId());
     }
     return {
         messages,

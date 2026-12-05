@@ -1,15 +1,17 @@
 import { useState } from "react";
 const ChatInput = ({ onSend, loading }) => {
+  const [message, setMessage] = useState("");
 
-const handleForm = async (e)=>{
-    const [message, setMessage] = useState("");
- e.preventDefault();
-  if (!message.trim()) {
+  const handleForm = (e) => {
+    e.preventDefault();
+
+    if (!message.trim()) {
       return;
     }
- onSend(message);
- setMessage("");
-}
+
+    onSend(message);
+    setMessage("");
+  };
 
   return (
     <form
@@ -19,7 +21,8 @@ const handleForm = async (e)=>{
       <input
         type="text"
         placeholder="Ask anything..."
-        onChange={(e)=> setMessage(e.target.value)}
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
         className="w-full bg-transparent px-3 py-2 text-sm text-white outline-none placeholder:text-gray-500"
       />
 

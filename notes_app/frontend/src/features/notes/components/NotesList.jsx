@@ -1,4 +1,4 @@
-import NotesCard from "./NoteCard";
+import NotesCard from "./NoteCard.jsx";
 
 const NotesList = ({ notes }) => {
   return (
