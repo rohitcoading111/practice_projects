@@ -1,12 +1,12 @@
 // 1. Zaroori packages import karna
-import express from "express"; // Web server aur API banane ke liye
+import express from 'express' // Web server aur API banane ke liye
 import dotenv from "dotenv"; // .env file se secret API keys padhne ke liye
 dotenv.config(); // .env file ko activate kiya
 
 import { ChatGoogle } from "@langchain/google"; // Google Gemini AI model use karne ke liye
 import { tool } from "@langchain/core/tools"; // AI ke liye custom tools banane ke liye
 import { ToolNode } from "@langchain/langgraph/prebuilt"; // Tools ko execute (run) karne wala node
-import { MessagesAnnotation, StateGraph } from "@langchain/langgraph"; // AI ka workflow (Graph) banane ke liye
+import { MessagesAnnotation, StateGraph,MemorySaver } from "@langchain/langgraph"; // AI ka workflow (Graph) banane ke liye
 import { z } from "zod"; // Input validation ke liye (taaki AI sahi format mein data bheje)
 
 // 2. Express server setup
@@ -15,7 +15,7 @@ const port = process.env.PORT || 3000; // Port number set kiya (default 3000)
 
 app.use(express.json()); // Server ko JSON data samajhne ke layak banaya
 
-// 3. AI ke Tools banana (AI ki superpowers)
+const checkpointer = new MemorySaver();
 
 // Tool 1: Email bhejne ka tool
 const tool1 = tool(
@@ -55,7 +55,7 @@ const tools = [tool1, tool2];
 
 // 4. AI Model aur ToolNode setup karna
 const model = new ChatGoogle({
-    model: "gemini-2.5-flash",
+    model: "gemini-3.5-flash-lite",
     apiKey: process.env.GOOGLE_API_KEY // .env file se Google API key uthayega
 }).bindTools(tools); // Model ko bataya ki uske paas yeh tools hain
 
@@ -65,9 +65,7 @@ const toolNode = new ToolNode(tools); // LangGraph ka node jo tools ko chalayega
 
 // Agent Node: Yeh chat history ko Gemini model ke paas bhejta hai
 const agent = async (state) => {
-    const result = await model.invoke({
-        ...state.messages
-    });
+    const result = await model.invoke( state.messages);
 
     // FIX: Curly braces {result} ki jagah square brackets [result] lagaya
     return {
@@ -95,7 +93,7 @@ const graph = new StateGraph(MessagesAnnotation)
     .addEdge("__start__", "agent") // Start hote hi sabse pehle 'agent' ke paas jao
     .addConditionalEdges("agent", shouldContinue) // Agent ke baad 'shouldContinue' rasta decide karega
     .addEdge("tool_node", "agent") // Tool chalne ke baad result wapas 'agent' ko do
-    .compile(); // Poore graph ko lock karke chalne ke liye taiyar kiya
+    .compile({checkpointer}); // Poore graph ko lock karke chalne ke liye taiyar kiya
 
 // 7. API Route aur Server Start karna
 app.post("/chat", async (req, res) => {
@@ -110,7 +108,11 @@ app.post("/chat", async (req, res) => {
                     content: prompt
                 }
             ]
-        });
+        },
+    {
+        configurable : {thread_id:"user123"}
+    }
+);
 
         // Aakhiri message (AI ka final jawab) nikal kar user ko bhej diya
         const finalReply = result.messages[result.messages.length - 1].content;
