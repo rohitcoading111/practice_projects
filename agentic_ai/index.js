@@ -6,7 +6,7 @@ dotenv.config(); // .env file ko activate kiya
 import { ChatGoogle } from "@langchain/google"; // Google Gemini AI model use karne ke liye
 import { tool } from "@langchain/core/tools"; // AI ke liye custom tools banane ke liye
 import { ToolNode } from "@langchain/langgraph/prebuilt"; // Tools ko execute (run) karne wala node
-import { MessagesAnnotation, StateGraph,StateSchema } from "@langchain/langgraph"; // AI ka workflow (Graph) banane ke liye
+import { MessagesAnnotation, START, StateGraph,StateSchema } from "@langchain/langgraph"; // AI ka workflow (Graph) banane ke liye
 import { z } from "zod"; // Input validation ke liye (taaki AI sahi format mein data bheje)
 
 import {MongoClient} from "mongodb"
@@ -114,9 +114,35 @@ const customState = new StateSchema({
     apiKey: process.env.GOOGLE_API_KEY // .env file se Google API key uthayega
  }) // Model ko bataya ki uske paas yeh tools hain
 
-const agent =async()=>{
+const agent =async(state)=>{
 
 }
+
+const approvel_node = async(state)=>{
+
+}
+
+const action_node = async(state)=>{
+
+}
+
+const shouldContinue = async(state)=>{
+    if(state.approvel_required === true){
+        return "approvel_node"
+    }
+    else {
+        return "__end__"
+    }
+}
+const graph = new StateGraph(customState)
+.addNode("agent",agent)
+.addNode("approvel_node",approvel_node)
+.addNode("action_node",action_node)
+.addEdge("__start__", "agent")
+.addConditionalEdges("agent",shouldContinue)
+.addEdge("approvel_node",action_node)
+.addEdge("action_node","__end__")
+.compile({checkpointer})
 
 
 
