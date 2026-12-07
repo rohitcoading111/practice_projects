@@ -115,7 +115,33 @@ const customState = new StateSchema({
  }) // Model ko bataya ki uske paas yeh tools hain
 
 const agent =async(state)=>{
+    const result = await model.invoke([
+       {
+        role:"system",
+        content:`you are helpful assistant.
+        if the user is greeting or asking a normal question,
+        respond normally and set approvel_required to false .
 
+        if the request requires a sensitive action,such as sending email or deleting a file,
+        set approvel_required to true .
+
+        return JSON with : {
+            "response" : "your response",
+            "approvel_required":true or false
+        }
+        `
+       },
+       {
+        role:"user",
+        content:"state.prompt"
+       }
+    ])
+
+    const data =  JSON.parse(result.content);
+    return {
+        aiResponse:data.response,
+        approvel_required:data.approvel_required
+    }
 }
 
 const approvel_node = async(state)=>{
