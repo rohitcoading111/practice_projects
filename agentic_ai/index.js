@@ -6,8 +6,11 @@ dotenv.config(); // .env file ko activate kiya
 import { ChatGoogle } from "@langchain/google"; // Google Gemini AI model use karne ke liye
 import { tool } from "@langchain/core/tools"; // AI ke liye custom tools banane ke liye
 import { ToolNode } from "@langchain/langgraph/prebuilt"; // Tools ko execute (run) karne wala node
-import { MessagesAnnotation, StateGraph,MemorySaver } from "@langchain/langgraph"; // AI ka workflow (Graph) banane ke liye
+import { MessagesAnnotation, StateGraph, } from "@langchain/langgraph"; // AI ka workflow (Graph) banane ke liye
 import { z } from "zod"; // Input validation ke liye (taaki AI sahi format mein data bheje)
+
+import {MongoClient} from "mongodb"
+import { MongoDBSaver } from "@langchain/langgraph-checkpoint-mongodb";
 
 // 2. Express server setup
 const app = express();
@@ -15,7 +18,9 @@ const port = process.env.PORT || 3000; // Port number set kiya (default 3000)
 
 app.use(express.json()); // Server ko JSON data samajhne ke layak banaya
 
-const checkpointer = new MemorySaver();
+const client = new MongoClient(process.env.MONGO_URI);
+
+const checkpointer = new MongoDBSaver({client})
 
 // Tool 1: Email bhejne ka tool
 const tool1 = tool(
