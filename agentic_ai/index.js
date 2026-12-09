@@ -6,7 +6,7 @@ dotenv.config(); // .env file ko activate kiya
 import { ChatGoogle } from "@langchain/google"; // Google Gemini AI model use karne ke liye
 import { tool } from "@langchain/core/tools"; // AI ke liye custom tools banane ke liye
 import { ToolNode } from "@langchain/langgraph/prebuilt"; // Tools ko execute (run) karne wala node
-import { MessagesAnnotation, START, StateGraph,StateSchema } from "@langchain/langgraph"; // AI ka workflow (Graph) banane ke liye
+import { interrupt, MessagesAnnotation, START, StateGraph,StateSchema } from "@langchain/langgraph"; // AI ka workflow (Graph) banane ke liye
 import { z } from "zod"; // Input validation ke liye (taaki AI sahi format mein data bheje)
 
 import {MongoClient} from "mongodb"
@@ -145,11 +145,27 @@ const agent =async(state)=>{
 }
 
 const approvel_node = async(state)=>{
+    const ans = interrupt({
+        message:"do you approve this action",
+        prompt:state.prompt,
+        aiResponse:state.aiResponse
+    });
 
+    return {
+        approved:String(ans).trim().toLowerCase()=="yes"
+    }
 }
 
 const action_node = async(state)=>{
+    if(state.approved ){
+        return {
+            result : `approve ${state.aiResponse}`
+        }
+    }
 
+    return {
+        result: "action resulted by human"
+    }
 }
 
 const shouldContinue = async(state)=>{
@@ -171,6 +187,11 @@ const graph = new StateGraph(customState)
 .compile({checkpointer})
 
 
+
+app.post("/chat",async(req,res)=>{
+    const {prompt} = req.body;
+    const 
+})
 
 // Server ko start kiya
 app.listen(port, () => {
