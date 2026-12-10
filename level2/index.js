@@ -3,10 +3,15 @@ import dotenv from "dotenv";
 dotenv.config();
 import db from "./src/config/db.js"
 import userModel from "./src/models/user.model.js"
+import Redis from "ioredis";
 
 const port = process.env.PORT || 5000
 
 const app = express();
+
+const redis = new Redis(process.env.REDIS_URL);
+
+
 app.use(express.json())
 
 db();
