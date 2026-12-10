@@ -2,9 +2,9 @@ import mongoose, { mongo } from "mongoose"
 import dotenv from "dotenv"
 dotenv.config();
 
-const db  = async ()=>{
+const db  = async()=>{
     try {
-        mongoose.connect(process.env.MONGO_URI)
+        await mongoose.connect(process.env.MONGO_URI)
         console.log("db connection successfully");
     } catch (error) {
         console.log("error",error);
