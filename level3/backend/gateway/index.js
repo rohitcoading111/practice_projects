@@ -12,9 +12,9 @@ app.get("/",(req,res)=>{
 })
 
 
-app.use("/auth",proxy("http://localhost:8003"))
-app.use("/order",proxy("http://localhost:8001"))
-app.use("/product",proxy("http://localhost:8002"))
+app.use("/auth",proxy("http://auth-service:8003"))
+app.use("/order",proxy("http://order-service:8001"))
+app.use("/product",proxy("http://product-service:8002"))
 
 app.listen(port ,()=> {
     console.log(`app is listining ${port}`);
