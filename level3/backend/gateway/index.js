@@ -8,7 +8,7 @@ const app = express();
 app.use(express.json());
 
 app.get("/",(req,res)=>{
-    return res.status(200).json({message: "hellow from backend gateway"})
+    return res.status(200).json({message: `hellow from gateway ${process.env.SERVER_NAME}`})
 })
 
 

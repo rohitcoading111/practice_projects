@@ -1,0 +1,13 @@
+services:
+  nginx:
+    image: nginx
+    ports:
+      - 8080:80
+    volumes:
+      - ./nginx/ngnix.conf:/ect/nginx/nginx.conf
+  
+  gateway1:
+    build: ./backend/gateway
+    env_file:
+      - ./backend/gateway/.env
+    
