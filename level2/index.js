@@ -4,6 +4,7 @@ dotenv.config();
 import db from "./src/config/db.js"
 import userModel from "./src/models/user.model.js"
 import Redis from "ioredis";
+import mongoose from "mongoose";
 
 const port = process.env.PORT || 5000
 
@@ -37,6 +38,18 @@ app.get("/get" ,async (req,res)=>{
     const user =await userModel.find({});
 
     return res.json(user);
+})
+
+app.get("/redis" ,async (req,res)=>{
+    const cache = await redis.get("user:all");
+    if(cache){
+        return res.json(cache);
+    }
+    const data = await userModel.find({});
+    await redis.set("user:all", JSON.stringify(data));
+
+    return res.json(data);
+  
 })
 
 app.listen(port , ()=>{
